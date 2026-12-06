@@ -25,9 +25,9 @@ log = "0.4"
 # The ksni backend speaks StatusNotifierItem over D-Bus, so the Linux build
 # needs no GTK, libappindicator or AppIndicator development packages.
 [target.'cfg(target_os = "linux")'.dependencies]
-tray-icon = { version = "0.26.1", default-features = false, features = ["ksni"] }
+tray-icon = { version = "0.28.0", default-features = false, features = ["ksni"] }
 # xdg-portal keeps the dialog GTK-free, matching the tray backend.
-rfd = { version = "0.17", default-features = false, features = ["xdg-portal"] }
+rfd = { version = "0.18", default-features = false, features = ["xdg-portal"] }
 
 # macOS needs AppKit directly to become an accessory app (no Dock icon).
 [target.'cfg(target_os = "macos")'.dependencies]
@@ -42,7 +42,7 @@ rfd = { version = "0.17", default-features = false }
 
 # Windows needs its message queue pumped on the thread that owns the tray.
 [target.'cfg(target_os = "windows")'.dependencies]
-windows-sys = { version = "0.61", features = [
+windows-sys = { version = "0.101", features = [
     "Win32_Foundation",
     "Win32_UI_WindowsAndMessaging",
 ] }
